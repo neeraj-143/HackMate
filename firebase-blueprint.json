@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Student profile for hackathon matching",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "interests": { "type": "array", "items": { "type": "string" } },
+        "experienceLevel": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "availability": { "type": "number", "description": "Hours per day" },
+        "bio": { "type": "string" },
+        "avatar": { "type": "string" }
+      },
+      "required": ["uid", "name", "email"]
+    },
+    "Hackathon": {
+      "title": "Hackathon",
+      "description": "Hackathon event details",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "domain": { "type": "string" },
+        "description": { "type": "string" },
+        "requiredSkills": { "type": "array", "items": { "type": "string" } },
+        "mode": { "type": "string", "enum": ["Online", "Offline", "Hybrid"] },
+        "teamSize": { "type": "number" },
+        "prize": { "type": "string" },
+        "deadline": { "type": "string", "format": "date-time" },
+        "organizer": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["title", "domain", "deadline"]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "Hackathon team",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "hackathonId": { "type": "string" },
+        "leaderId": { "type": "string" },
+        "members": { "type": "array", "items": { "type": "string" }, "description": "UIDs of members" },
+        "requests": { "type": "array", "items": { "type": "object", "properties": { "uid": { "type": "string" }, "status": { "type": "string" } } } },
+        "missingRoles": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["name", "hackathonId", "leaderId"]
+    },
+    "Registration": {
+      "title": "Hackathon Registration",
+      "description": "User registration for a hackathon",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "hackathonId": { "type": "string" },
+        "registeredAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "hackathonId"]
+    },
+    "TeamRequest": {
+      "title": "Team Request",
+      "description": "Request to join or invite to a team",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string" },
+        "toUid": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "toUid", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/hackathons/{hackathonId}": {
+      "schema": "Hackathon",
+      "description": "Hackathon listings"
+    },
+    "/teams/{teamId}": {
+      "schema": "Team",
+      "description": "Hackathon teams"
+    },
+    "/registrations/{regId}": {
+      "schema": "Registration",
+      "description": "User hackathon registrations"
+    },
+    "/requests/{requestId}": {
+      "schema": "TeamRequest",
+      "description": "Team collaboration requests"
+    }
+  }
+}
